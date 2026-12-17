@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>식품위생학 기말고사 실전 모의고사 & 전 범위 마스터</title>
+<style>
+  :root {
+    --green: #58cc02;
+    --green-dark: #46a302;
+    --blue: #1cb0f6;
+    --blue-dark: #1899d6;
+    --red: #ff4b4b;
+    --red-dark: #ea2b2b;
+    --yellow: #ffc800;
+    --yellow-dark: #d99a00;
+    --purple: #8b5cf6;
+    --purple-dark: #6d28d9;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.55; }
+
+  header {
+    background: var(--card); border-bottom: 2px solid var(--border);
+    padding: 12px 20px; position: sticky; top: 0; z-index: 100;
+  }
+  .header-inner {
+    max-width: 1060px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .logo { font-size: 1.15rem; font-weight: 900; color: var(--green-dark); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    padding: 5px 12px; border-radius: 12px; border: 2px solid var(--border);
+    font-weight: 800; font-size: 0.85rem; background: #fff;
+  }
+  .pill-xp { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+  .pill-lv { color: var(--purple-dark); border-color: #ddd6fe; background: #f5f3ff; }
+  .pill-wrong { color: var(--red-dark); border-color: #fecaca; background: #fef2f2; cursor: pointer; }
+
+  .nav-tabs {
+    max-width: 1060px; margin: 14px auto 0; padding: 0 20px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: #fff; border: 2px solid var(--border); border-bottom-width: 4px;
+    border-radius: 13px; padding: 9px 15px; font-weight: 800; font-size: 0.88rem;
+    color: var(--muted); cursor: pointer;
+  }
+  .tab-btn.active { border-color: var(--blue); color: var(--blue-dark); background: #eff6ff; }
+
+  main { max-width: 1060px; width: 100%; margin: 18px auto 70px; padding: 0 20px; flex: 1; }
+
+  .hero-banner {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: #fff; border-radius: 20px; padding: 24px; margin-bottom: 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .hero-banner h1 { font-size: 1.35rem; font-weight: 900; margin-bottom: 6px; }
+  .hero-banner p { font-size: 0.9rem; color: #cbd5e1; max-width: 640px; }
+
+  .btn {
+    padding: 11px 16px; border-radius: 12px; border: none; font-weight: 900; font-size: 0.92rem;
+    cursor: pointer; transition: 0.12s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-green { background: var(--green); color: #fff; box-shadow: 0 3px 0 var(--green-dark); }
+  .btn-green:active { transform: translateY(2px); box-shadow: none; }
+  .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 3px 0 var(--blue-dark); }
+  .btn-blue:active { transform: translateY(2px); box-shadow: none; }
+  .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 3px 0 var(--purple-dark); }
+  .btn-purple:active { transform: translateY(2px); box-shadow: none; }
+  .btn-sec { background: #fff; color: var(--text); border: 2px solid var(--border); border-bottom-width: 3px; }
+  .btn-sec:hover { background: #f8fafc; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 2px solid var(--border); border-bottom-width: 4px;
+    border-radius: 18px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .badge {
+    display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 0.76rem;
+    font-weight: 800; margin-bottom: 8px;
+  }
+  .badge-green { background: #e8f8da; color: var(--green-dark); }
+  .badge-blue { background: #e0f2fe; color: #0369a1; }
+  .badge-purple { background: #f3e8ff; color: #6b21a8; }
+  .badge-amber { background: #fef3c7; color: #92400e; }
+
+  .card-title { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .card-desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; }
+
+  /* Filter box */
+  .config-panel {
+    background: #fff; border: 2px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 18px;
+  }
+  .config-row { margin-bottom: 14px; }
+  .config-label { font-weight: 900; font-size: 0.92rem; margin-bottom: 8px; display: block; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 8px 14px; border-radius: 10px; border: 2px solid var(--border);
+    background: #fff; font-weight: 800; font-size: 0.85rem; cursor: pointer; color: var(--text);
+  }
+  .chip.active { background: #eff6ff; border-color: var(--blue); color: var(--blue-dark); }
+
+  /* Quiz / Mock Exam Card */
+  .q-card {
+    background: #fff; border: 2px solid var(--border); border-radius: 18px;
+    padding: 22px; margin-bottom: 16px;
+  }
+  .q-card.correct-card { border-color: var(--green); background: #f9fef5; }
+  .q-card.wrong-card { border-color: var(--red); background: #fff8f8; }
+  .q-top {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .q-title { font-size: 1.06rem; font-weight: 900; margin-bottom: 14px; color: #0f172a; }
+
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-btn {
+    text-align: left; padding: 12px 14px; border-radius: 12px;
+    border: 2px solid var(--border); background: #fff; font-weight: 700;
+    font-size: 0.92rem; cursor: pointer; transition: 0.12s;
+  }
+  .choice-btn:hover { background: #f0f9ff; border-color: var(--blue); }
+  .choice-btn.selected { background: #e0f2fe; border-color: var(--blue); color: #0369a1; }
+  .choice-btn.right { background: #dcfce7; border-color: var(--green); color: #166534; }
+  .choice-btn.wrong { background: #fee2e2; border-color: var(--red); color: #991b1b; }
+
+  .inp-text, .inp-area {
+    width: 100%; padding: 12px 14px; border: 2px solid var(--border); border-radius: 12px;
+    font-size: 0.96rem; font-weight: 600; outline: none;
+  }
+  .inp-text:focus, .inp-area:focus { border-color: var(--blue); }
+  .inp-area { min-height: 140px; resize: vertical; line-height: 1.6; }
+
+  /* Collapsible Theory & Memo */
+  .accordion-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+  .acc-btn {
+    background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 9px;
+    padding: 6px 12px; font-size: 0.82rem; font-weight: 800; cursor: pointer; color: #334155;
+  }
+  .acc-btn.theory-btn { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+  .acc-drawer { display: none; margin-top: 10px; padding: 14px; border-radius: 12px; font-size: 0.9rem; }
+  .acc-drawer.open { display: block; }
+  .theory-drawer { background: #f8fafc; border: 1.5px solid #cbd5e1; }
+  .theory-drawer strong { color: #0f172a; }
+  .memo-drawer { background: #fefce8; border: 1.5px solid #fde047; }
+  .memo-ta { width: 100%; min-height: 68px; border: 1.5px solid #facc15; border-radius: 8px; padding: 8px; font-size: 0.88rem; background: #fff; }
+
+  .feedback-box {
+    margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 0.9rem; display: none;
+  }
+  .feedback-box.show { display: block; }
+  .fb-ok { background: #dcfce7; border: 1.5px solid var(--green); color: #14532d; }
+  .fb-no { background: #fee2e2; border: 1.5px solid var(--red); color: #7f1d1d; }
+
+  .result-banner {
+    background: #fff; border: 3px solid var(--purple); border-radius: 20px;
+    padding: 24px; margin-bottom: 20px; text-align: center;
+  }
+  .result-score { font-size: 2.2rem; font-weight: 900; color: var(--purple-dark); margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="switchTab('home')">🧪 식품위생학 기말고사 전 범위 모의고사</div>
+    <div class="stats">
+      <div class="pill pill-lv">🏆 Lv.<span id="ui-lv">1</span></div>
+      <div class="pill pill-xp">⚡ <span id="ui-xp">0</span> XP</div>
+      <div class="pill pill-wrong" onclick="switchTab('wrong')">📕 오답노트 <span id="ui-wrong">0</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="nav-tabs">
+  <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">📂 카테고리별 선택</button>
+  <button class="tab-btn" data-tab="mock" onclick="switchTab('mock')">📝 실전 모의고사 (서술형 2제 포함)</button>
+  <button class="tab-btn" data-tab="essay" onclick="switchTab('essay')">✍️ 서술형 3대 핵심 집중 연습</button>
+  <button class="tab-btn" data-tab="wrong" onclick="switchTab('wrong')">📕 오답노트</button>
+  <button class="tab-btn" data-tab="all" onclick="switchTab('all')">📖 70문항+서술형 전체 목록</button>
+</div>
+
+<main id="app"></main>
+
+<script>
+// ===================== 1. 6개 카테고리 메타 =====================
+const CATS = [
+  { id:'cat1', name:'1. 감염병 · 경구 · 인수공통', range:'자가테스트 1~15번 (15문항)', desc:'감염병 3대 요소, 법정감염병, 경구감염병(장티푸스·콜레라·이질·A형간염), 탄저·브루셀라·BSE·렙토스피라·야토·소결핵·돈단독' },
+  { id:'cat2', name:'2. 매개 모기 · 해충 · 쥐', range:'자가테스트 16~20, 28~29, 31, 33~34, 61~62번 (12문항)', desc:'완전변태·장구벌레, 말라리아·일본뇌염·사상충 모기, 학질모기 자세, 베레제기관, 몸니·쥐벼룩·독나방, 가주성 쥐 3종' },
+  { id:'cat3', name:'3. 식품과 기생충 (전 종류)', range:'자가테스트 21~27, 30, 32, 35번 (10문항)', desc:'간흡충·폐흡충·요코가와흡충, 광절열두조충·유구조충·무구조충, 고래회충·구충·요충·유극악구충·선모충 및 제1·2중간숙주' },
+  { id:'cat4', name:'4. 식품첨가물 · 독성 · 용도', range:'자가테스트 36~43, 56~60번 (13문항)', desc:'식품첨가물·공전, ADI·LD50·만성독성시험, 프로피온산·안식향산·토코페롤·증점제·유화제·아질산나트륨·소포제·감미료·구연산·피막제' },
+  { id:'cat5', name:'5. 방사선 조사 & GMO', range:'자가테스트 44~48번 (5문항)', desc:'방사선조사 및 3대 목적, GMO 정의, GMO 표시 기준, Non-GMO 표시 및 비의도적 혼입치' },
+  { id:'cat6', name:'6. 시설위생 & HACCP', range:'자가테스트 49~55, 63~70번 (15문항)', desc:'교차오염방지, 내수성 재질, 200Lux, 온도계 위치, 환기시설, 30mesh, 창 면적 20~30%, 현장검증, HACCP·B·CCP·CL·모니터링·개선조치·검증' }
+];
+
+// ===================== 2. 서술형 3대 핵심 (모의고사 시 3문제 중 2문제 랜덤 출제) =====================
+const ESSAYS = [
+  {
+    id: 'e1',
+    cat: 'cat6',
+    type: 'essay',
+    title: 'HACCP 12절차와 7원칙을 처음부터 끝까지 순서대로 모두 서술하시오.',
+    rubric: [
+      '준비1: HACCP 팀 구성',
+      '준비2: 제품설명서 작성',
+      '준비3: 사용목적 확인',
+      '준비4: 공정흐름도 작성',
+      '준비5: 공정흐름도 현장 확인',
+      '원칙1(6절차): 위해요소분석(HA)',
+      '원칙2(7절차): 중요관리점(CCP) 결정',
+      '원칙3(8절차): 한계기준(CL) 설정',
+      '원칙4(9절차): 모니터링 체계 확립',
+      '원칙5(10절차): 개선조치 방법 설정',
+      '원칙6(11절차): 검증절차 설정',
+      '원칙7(12절차): 문서화 및 기록유지 방법 설정'
+    ],
+    model: `[준비단계 - 5절차]
+1. HACCP 팀 구성
+2. 제품설명서 작성
+3. 사용목적 확인
+4. 공정흐름도 작성
+5. 공정흐름도의 현장 확인 (현장검증)
+
+[HACCP 7원칙 - 6~12절차]
+6. (원칙 1) 모든 잠재적 위해요소를 목록화하고 위해요소분석(HA) 수행 및 관리방안 강구
+7. (원칙 2) 중요관리점(CCP)의 결정
+8. (원칙 3) 각 CCP별 허용한계기준(CL) 설정
+9. (원칙 4) 각 CCP별 모니터링 체계 설정
+10. (원칙 5) 개선조치 방법 설정
+11. (원칙 6) 검증절차 및 방법 설정
+12. (원칙 7) 문서화 및 기록유지 방법 설정`,
+    theory: `출처: 10장 위해요소중점관리제도 p.6 (그림 10-3)\n• 암기 팁: [팀-제-사-공-현] + [위-중-한-모-개-검-문]\n• 준비단계 5절차 마지막이 "공정흐름도 현장 확인(현장검증)"이며, 바로 이어서 7원칙이 시작됩니다.`
+  },
+  {
+    id: 'e2',
+    cat: 'cat1',
+    type: 'essay',
+    title: '식품과 감염병의 차이점(경구감염병과 세균성 식중독의 차이점)을 비교하여 서술하시오.',
+    rubric: [
+      '식품의 역할: 경구감염병(운반매체) vs 식중독(증식매체)',
+      '감염균량: 경구감염병(극소 미량, 약 10³ 이하) vs 식중독(다량의 균, 약 10⁶ 이상)',
+      '병원균 독력: 경구감염병(강함) vs 식중독(약함)',
+      '2차 감염: 경구감염병(빈번) vs 식중독(거의 없음, 종말감염)',
+      '잠복기·증상: 경구감염병(길고 장기간) vs 식중독(짧고 일과성)',
+      '면역성·격리: 경구감염병(있음) vs 식중독(없음)'
+    ],
+    model: `1. 식품의 역할: 경구감염병은 식품이 '운반매체'로 작용하며, 세균성 식중독은 '증식매체'로 작용합니다.
+2. 감염균량: 경구감염병은 극소 미량(약 10³ 이하)으로도 감염되지만, 식중독은 다량의 균(약 10⁶ 이상)이 필요합니다.
+3. 병원균의 독력: 경구감염병은 강하고, 식중독은 약합니다.
+4. 2차 감염: 경구감염병은 사람 간 2차 감염이 빈번하게 발생하지만, 식중독은 거의 발생하지 않습니다(종말감염).
+5. 잠복기 및 증상: 경구감염병은 잠복기가 길고 증상이 장기간 지속되나, 식중독은 잠복기가 짧고 일과성입니다.
+6. 면역성 및 격리: 경구감염병은 면역성이 생기는 경우가 많고 격리가 필요하며(감염병예방법), 식중독은 면역성과 격리가 없습니다(식품위생법).`,
+    theory: `출처: 6장 식품과 감염병 p.8 (표 6-5 경구감염병과 세균성 식중독의 차이)\n• 핵심 대비: 운반 vs 증식 / 소량(10³) vs 다량(10⁶) / 2차감염 O vs X / 면역·격리 O vs X`
+  },
+  {
+    id: 'e3',
+    cat: 'cat5',
+    type: 'essay',
+    title: '유전자변형식품(GMO)의 개발 및 이용 목적을 서술하시오.',
+    rubric: [
+      '대량생산 (수확량 증대 / 크기·성장속도 조절)',
+      '영양성분 향상',
+      '저장성 증대 (보존성 향상)',
+      '병충해 내성 (제초제·해충·질병 저항성)'
+    ],
+    model: `유전자변형식품(GMO)은 유전자 조작(생명공학기술)을 통해 다음과 같은 목적으로 개발·이용됩니다.
+1. 농작물의 크기나 성장속도를 조절하여 식량의 대량생산(수확량 증대)이 가능하게 합니다.
+2. 영양성분을 향상시켜 식품의 영양적 가치를 높입니다.
+3. 저장성을 증대시켜 유통·보관 기간을 늘립니다.
+4. 병충해 내성(병해·해충·제초제 저항성 등)을 높여 작물의 생존력과 생산성을 크게 향상시킵니다.`,
+    theory: `출처: 9장 식품의 방사선 조사와 유전자변형식품 p.8\n• GMO(Genetically Modified Organism): 생명공학기술을 활용해 재배·육성된 농·축·수산물을 원재료로 제조·가공한 식품.\n• 4대 핵심 목적 키워드: ① 대량생산(크기·성장속도 조절) ② 영양성분 향상 ③ 저장성 증대 ④ 병충해 내성 향상`
+  }
+];
+
+// ===================== 3. 자가테스트 1~70번 빠짐없이 전체 수록 (단답형 + 4지선다 동시 생성) =====================
+const RAW_70 = [
+  { no:1, cat:'cat1', q:'감염병이 발생하기 위해 기본적으로 갖추어야 하는 3대 요소(감염병 발생 조건) 세 가지를 쓰시오.',
+    ans:'감염원, 감염경로, 감수성', kws:['감염원','감염경로','감수성'],
+    choices:['감염원, 감염경로, 감수성','병원소, 온도, 습도','탄수화물, 단백질, 지방','위해요소분석, CCP, 한계기준'],
+    theory:'출처: 자가테스트 p.1 (1번) / 6장 p.3\n• 감염원(병원체 및 병원소), 감염경로, 감수성(숙주 또는 인간)' },
+  { no:2, cat:'cat1', q:'세균·바이러스·기생충 등이 음식이나 물을 통해 입으로 들어가 일으키는 감염병을 무엇이라 하는가?',
+    ans:'경구감염병 (소화기계감염병)', kws:['경구감염병','소화기계감염병'],
+    choices:['경구감염병 (소화기계감염병)','호흡기감염병','성매개감염병','피부감염병'],
+    theory:'출처: 자가테스트 p.1 (2번) / 6장 p.7~8\n• 음식물·음료수·손·식기 등을 통해 입으로 들어가 발생하는 소화기계 감염병입니다.' },
+  { no:3, cat:'cat1', q:'적은 균량으로도 감염될 수 있고, 사람에서 사람으로 옮는 2차 감염 가능성이 높은 대표적인 경구감염병 두 가지를 쓰시오.',
+    ans:'장티푸스, 콜레라, 세균성 이질 (중 2가지)', kws2:['장티푸스','콜레라','세균성이질','이질'],
+    choices:['장티푸스, 세균성 이질','황색포도상구균, 보툴리눔균','탄저, 야토병','간흡충, 폐흡충'],
+    theory:'출처: 자가테스트 p.1 (3번) / 6장 p.8, 11~14\n• 교수님 답: 장티푸스, 콜레라, 세균성 이질 (중 2가지)' },
+  { no:4, cat:'cat1', q:'사람과 동물 사이에서 전파될 수 있는 감염병을 무엇이라 하는가?',
+    ans:'인수공통감염병', kws:['인수공통','인축공통'],
+    choices:['인수공통감염병','법정감염병','수인성감염병','병원내감염병'],
+    theory:'출처: 자가테스트 p.1 (4번) / 6장 p.21\n• 척추동물과 사람 사이에서 자연적으로 전파될 수 있는 질병입니다.' },
+  { no:5, cat:'cat1', q:'주로 오염된 물이나 날것·덜 익힌 어패류 섭취로 발생하며, 발열·오한·설사·복통을 일으키는 제2급 법정감염병 바이러스성 질환은 무엇인가?',
+    ans:'A형 간염 바이러스', kws:['a형간염'],
+    choices:['A형 간염 바이러스','B형 간염 바이러스','C형 간염 바이러스','폴리오 바이러스'],
+    theory:'출처: 자가테스트 p.1 (5번) / 6장 p.17~18\n• 경구감염 간염은 A형과 E형입니다. (학생 답안 "도형 간염"은 E형 간염 오타)' },
+  { no:6, cat:'cat1', q:'쌀뜨물 같은 심한 설사와 구토를 일으키며 오염된 물이나 해산물 등으로 전파되는 수인성·경구감염병은 무엇인가?',
+    ans:'콜레라', kws:['콜레라'],
+    choices:['콜레라','장티푸스','성홍열','디프테리아'],
+    theory:'출처: 자가테스트 p.1 (6번) / 6장 p.13\n• 원인균: Vibrio cholerae. 심한 갈증과 탈수가 주증상입니다.' },
+  { no:7, cat:'cat1', q:'소·돼지·닭 등 가축과 사람의 사후 혈액 응고 불량이나 비장 부종 등을 특징으로 하는 대표적인 인수공통전염병은 무엇인가?',
+    ans:'탄저', kws:['탄저'],
+    choices:['탄저','브루셀라증','렙토스피라증','돈단독증'],
+    theory:'출처: 자가테스트 p.1 (7번) / 6장 p.24\n• 원인균: Bacillus anthracis (제1급 법정감염병).' },
+  { no:8, cat:'cat1', q:'살균하지 않은 우유·유제품 섭취나 감염된 가축 접촉으로 옮으며 파상열(물결열)을 일으킬 수 있는 인수공통전염병은 무엇인가?',
+    ans:'브루셀라증 (브루셀라병)', kws:['브루셀라','파상열'],
+    choices:['브루셀라증 (파상열)','야토병','비저','결핵'],
+    theory:'출처: 자가테스트 p.1 (8번) / 6장 p.25~26\n• 산양형(B. melitensis), 우형(B. abortus), 돈형(B. suis).' },
+  { no:9, cat:'cat1', q:'소의 해면상뇌증(BSE)과 연관되며 변형 프리온 단백질이 신경계에 쌓여 발생하는 질환은 무엇인가?',
+    ans:'인간광우병 (변형크로이츠펠트-야곱병)', kws:['크로이츠펠트','인간광우병','vcjd','cjd'],
+    choices:['인간광우병 (변형크로이츠펠트-야곱병)','소해면상뇌증 (광우병)','리스테리아증','폴리오'],
+    theory:'출처: 자가테스트 p.1 (9번) / 6장 p.32\n• 교수님 답: 인간광우병 (변형크로이츠펠트-야곱병, vCJD)' },
+  { no:10, cat:'cat1', q:'국민건강을 해칠 우려가 커서 발생 또는 유행 시 국가가 신고·관리하고 예방·방역 조치를 취하도록 법률로 정한 감염병을 무엇이라 하는가?',
+    ans:'법정감염병', kws:['법정감염병'],
+    choices:['법정감염병','경구감염병','풍토병','유행병'],
+    theory:'출처: 자가테스트 p.1 (10번) / 6장 p.5~6\n• 제1급~제4급으로 분류하여 신고·감시 체계를 운영합니다.' },
+  { no:11, cat:'cat1', q:'감염된 소나 개, 쥐, 돼지의 분변·소변으로 오염된 물이나 흙을 통해 감염되며, 고열·근육통·황달·신장 기능 저하 등을 일으키는 인수공통전염병은 무엇인가?',
+    ans:'렙토스피라증', kws:['렙토스피라'],
+    choices:['렙토스피라증','탄저','돈단독증','야토병'],
+    theory:'출처: 자가테스트 p.1 (11번) / 6장 p.28\n• 주로 9~11월 추수기 농부들이 많이 감염됩니다.' },
+  { no:12, cat:'cat1', q:'소의 뇌 조직이 스펀지처럼 구멍이 뚫리며 신경 이상 증상을 보이는 질병으로, 변형 프리온 단백질과 관련이 있으며 사람에게 vCJD를 유발할 수 있는 가축 전염병은 무엇인가?',
+    ans:'광우병 (소해면상뇌증)', kws:['광우병','소해면상뇌증','bse'],
+    choices:['광우병 (소해면상뇌증, BSE)','인간광우병 (vCJD)','돈단독증','브루셀라증'],
+    theory:'출처: 자가테스트 p.1 (12번) / 6장 p.32\n• 1986년 영국에서 처음 보고되었으며 육골분 사료가 원인입니다.' },
+  { no:13, cat:'cat1', q:'설치류 동물이나 산토끼 사이에 유행하는 감염병으로 경피감염과 질병을 발현하는 인축공통감염병은?',
+    ans:'야토병', kws:['야토병'],
+    choices:['야토병','비저','탄저','리스테리아증'],
+    theory:'출처: 자가테스트 p.1 (13번) / 6장 p.27\n• 원인균: Francisella tularensis. 산토끼 가죽을 벗길 때 경피감염됩니다.' },
+  { no:14, cat:'cat1', q:'소결핵의 감염 여부나 면역 상태를 확인하기 위해 피부에 시약을 주사한 뒤 경결 반응 크기를 판독하는 대표적인 진단검사는 무엇인가?',
+    ans:'투베르쿨린 반응검사', kws:['투베르쿨린'],
+    choices:['투베르쿨린 반응검사 (예방·진단검사)','BCG 예방접종','말레인 피부반응검사','그람 염색법'],
+    theory:'출처: 자가테스트 p.1 (14번) / 6장 p.23\n• 교수님 강조: 치료, 예방주사가 아닌 예방(진단)검사이다!' },
+  { no:15, cat:'cat1', q:'돼지에 주로 발생하며 피부에 붉은빛의 마름모꼴 병변이나 패혈증·관절염 등을 일으킬 수 있고, 감염된 돼지나 오염된 육류 취급 시 사람에게도 전파될 수 있는 인축공통전염병은 무엇인가?',
+    ans:'돈단독증', kws:['돈단독'],
+    choices:['돈단독증','탄저','야토병','브루셀라증'],
+    theory:'출처: 자가테스트 p.1 (15번) / 6장 p.26\n• 원인균: Erysipelothrix rhusiopathiae.' },
+
+  // CAT 2 (16~20, 28~29, 31, 33~34, 61~62)
+  { no:16, cat:'cat2', q:'말라리아를 매개하는 대표적인 모기 속(종류)은 무엇인가?',
+    ans:'얼룩날개모기속 (중국얼룩날개모기, 학질모기)', kws:['얼룩날개모기','학질모기','anopheles'],
+    choices:['얼룩날개모기속 (학질모기)','작은빨간집모기','토고숲모기','줄숲모기'],
+    theory:'출처: 자가테스트 p.1 (16번) / 7장 p.39\n• 교수님 답안 "얼굴날개모기속"은 "얼룩날개모기속"의 오타입니다.' },
+  { no:17, cat:'cat2', q:'일본뇌염을 매개하는 대표적인 모기 종은 무엇인가?',
+    ans:'작은빨간집모기', kws:['작은빨간집모기'],
+    choices:['작은빨간집모기','얼룩날개모기','토고숲모기','이집트숲모기'],
+    theory:'출처: 자가테스트 p.1 (17번) / 7장 p.39\n• 보통모기아과에 속하며 일본뇌염 바이러스를 매개합니다.' },
+  { no:18, cat:'cat2', q:'말레이사상충(사상충증)을 매개할 수 있는 대표적 모기?',
+    ans:'토고숲모기', kws:['토고숲모기'],
+    choices:['토고숲모기','작은빨간집모기','중국얼룩날개모기','깔따구'],
+    theory:'출처: 자가테스트 p.1 (18번) / 7장 p.39' },
+  { no:19, cat:'cat2', q:'모기가 알에서 유충(장구벌레)과 번데기를 거쳐 성충이 되는 발육 형태를 무엇이라 하는가?',
+    ans:'완전변태', kws:['완전변태'],
+    choices:['완전변태','불완전변태','무변태','과변태'],
+    theory:'출처: 자가테스트 p.1 (19번) / 7장 p.26\n• 완전변태: 모기, 파리, 벼룩, 나방류 / 불완전변태: 이, 바퀴, 빈대, 진드기' },
+  { no:20, cat:'cat2', q:'모기가 알에서 깨어난 뒤 고인 물속에서 호흡관을 이용해 숨을 쉬며 자라는 유충 단계를 무엇이라 하는가?',
+    ans:'장구벌레', kws:['장구벌레'],
+    choices:['장구벌레','구더기','약충','자충'],
+    theory:'출처: 자가테스트 p.2 (20번) / 7장 p.39' },
+  { no:28, cat:'cat2', q:'건물·주방 등 사람 주변에 사는 대표적 거주성 쥐 세 가지를 쓰시오.',
+    ans:'시궁쥐, 지붕쥐(곰쥐), 생쥐', kws:['시궁쥐','지붕쥐','생쥐'],
+    choices:['시궁쥐, 지붕쥐(곰쥐), 생쥐','들쥐, 등줄쥐, 생쥐','시궁쥐, 들쥐, 두더지','곰쥐, 다람쥐, 청설모'],
+    theory:'출처: 자가테스트 p.2 (28번) / 7장 p.22' },
+  { no:29, cat:'cat2', q:'시궁쥐와 지붕쥐의 꼬리 길이와 주된 서식 위치 차이를 간단히 쓰시오.',
+    ans:'시궁쥐(하층부, 꼬리 짧음, 귀 작음) vs 지붕쥐(천장, 꼬리 길음, 귀 큼)', kws:['시궁쥐','지붕쥐','짧','길'],
+    choices:['시궁쥐: 꼬리가 짧고 집 아래(하층부) / 지붕쥐: 꼬리가 길고 천장(상층부)','시궁쥐: 꼬리가 길고 천장 / 지붕쥐: 꼬리가 짧고 하수구','둘 다 꼬리가 몸길이보다 짧고 천장에 산다','둘 다 꼬리가 몸길이보다 길고 지하에 산다'],
+    theory:'출처: 자가테스트 p.2 (29번) / 7장 p.25 (표 7-3)' },
+  { no:31, cat:'cat2', q:'사람 몸에 기생하는 이(몸니)가 옮길 수 있는 대표적 열성 감염병 두 가지를 쓰시오.',
+    ans:'발진티푸스, 재귀열', kws:['발진티푸스','재귀열'],
+    choices:['발진티푸스, 재귀열','페스트, 발진열','말라리아, 일본뇌염','장티푸스, 콜레라'],
+    theory:'출처: 자가테스트 p.2 (31번) / 7장 p.38 (강의안 오타 "희귀열" → 재귀열)' },
+  { no:33, cat:'cat2', q:'주로 쥐에 기생하다가 사람에게 페스트(흑사병)나 발진열을 전파할 수 있는 해충은 무엇인가?',
+    ans:'쥐벼룩', kws:['쥐벼룩','벼룩'],
+    choices:['쥐벼룩','몸니','빈대','독나방'],
+    theory:'출처: 자가테스트 p.2 (33번) / 7장 p.44' },
+  { no:34, cat:'cat2', q:'몸에 있는 독침털(독모)이 피부에 닿거나 날려 피부염과 가려움을 일으키는 해충은 무엇인가?',
+    ans:'독나방', kws:['독나방'],
+    choices:['독나방','말벌','깔따구','바퀴'],
+    theory:'출처: 자가테스트 p.2 (34번) / 7장 p.45' },
+  { no:61, cat:'cat2', q:'빈대에서 교미와 관련된 독특한 구조를 지닌 특수 생식기관으로, 암컷의 복부 체벽에 자리 잡아 정자와 체액 이동에 관여하는 기관의 명칭은 무엇인가?',
+    ans:'베레제 기관', kws:['베레제','베를레제'],
+    choices:['베레제 기관 (베를레제 기관)','호흡관','순판','촉각극목'],
+    theory:'출처: 자가테스트 p.4 (61번) / 7장 p.43\n• 빈대 암컷 제4복판 홈에 있는 정자 일시 보관 기관입니다.' },
+  { no:62, cat:'cat2', q:'휴지하거나 흡혈할 때 머리·가슴·배가 일직선을 이루며, 착지한 표면과 몸체 사이가 약 45°에서 90° 사이의 각도로 비스듬히 서는 특징을 보이는 모기는 무엇인가?',
+    ans:'학질모기 (얼룩날개모기)', kws:['학질모기','얼룩날개모기'],
+    choices:['학질모기 (얼룩날개모기)','작은빨간집모기','토고숲모기','깔따구'],
+    theory:'출처: 자가테스트 p.4 (62번) / 7장 p.39\n• 교수님 답안 "학제모기"는 "학질모기"의 오타입니다.' },
+
+  // CAT 3 (21~27, 30, 32, 35)
+  { no:21, cat:'cat3', q:'민물고기를 날것으로 먹을 때 감염될 수 있으며 간담도에 기생하는 대표 흡충류는 무엇인가?',
+    ans:'간흡충 (간디스토마)', kws:['간흡충','간디스토마'],
+    choices:['간흡충 (간디스토마)','폐흡충 (폐디스토마)','요코가와흡충','고래회충'],
+    theory:'출처: 자가테스트 p.2 (21번) / 7장 p.14' },
+  { no:22, cat:'cat3', q:'민물게나 갯가재를 익히지 않고 먹을 때 감염될 수 있으며 폐에 기생하는 대표 흡충류는 무엇인가?',
+    ans:'폐흡충 (폐디스토마)', kws:['폐흡충','폐디스토마'],
+    choices:['폐흡충 (폐디스토마)','간흡충 (간디스토마)','광절열두조충','선모충'],
+    theory:'출처: 자가테스트 p.2 (22번) / 7장 p.15' },
+  { no:23, cat:'cat3', q:'오징어·고등어·아나고 등 바다생선 내장이나 근육에 기생하는 유충을 먹었을 때 위·장벽을 뚫고 통증을 일으키는 기생충은 무엇인가?',
+    ans:'고래회충 (아니사키스)', kws:['고래회충','아니사키스'],
+    choices:['고래회충 (아니사키스)','유극악구충','간흡충','무구조충'],
+    theory:'출처: 자가테스트 p.2 (23번) / 7장 p.19 (제1중간숙주: 크릴새우)' },
+  { no:24, cat:'cat3', q:'연어·송어 등 냉수성 어류를 날것으로 섭취할 때 감염될 수 있는 조충류로, 비타민 B12 결핍과 연관될 수 있는 기생충명과 제1·제2중간숙주를 각각 쓰시오.',
+    ans:'광절열두조충 / 물벼룩 / 담수어(연어, 숭어)', kws:['광절열두조충','물벼룩'],
+    choices:['광절열두조충 / 물벼룩 / 연어·송어','간흡충 / 쇠우렁이 / 참붕어','폐흡충 / 다슬기 / 민물게','고래회충 / 크릴새우 / 고등어'],
+    theory:'출처: 자가테스트 p.2 (24번) / 7장 p.17' },
+  { no:25, cat:'cat3', q:'소장 점막에 붙어 흡혈하며 빈혈을 일으킬 수 있는 선충류 기생충과, 항문 주위에 산란해 가려움을 일으키는 선충류 기생충을 각각 쓰시오.',
+    ans:'구충(십이지장충) / 요충', kws:['구충','십이지장충','요충'],
+    choices:['빈혈: 구충(십이지장충) / 가려움: 요충','빈혈: 요충 / 가려움: 편충','빈혈: 회충 / 가려움: 구충','빈혈: 선모충 / 가려움: 요코가와흡충'],
+    theory:'출처: 자가테스트 p.2 (25번) / 7장 p.6, 8' },
+  { no:26, cat:'cat3', q:'은어 등 민물고기를 생식할 때 감염될 수 있는 소형 흡충류와, 어류·양서류·파충류의 유충 섭취로 감염되며 머리 부분에 가시가 있는 선충류 기생충을 각각 쓰시오.',
+    ans:'요코가와흡충 / 유극악구충', kws:['요코가와흡충','유극악구충'],
+    choices:['요코가와흡충 / 유극악구충','간흡충 / 폐흡충','무구조충 / 유구조충','회충 / 편충'],
+    theory:'출처: 자가테스트 p.2 (26번) / 7장 p.16, 18' },
+  { no:27, cat:'cat3', q:'돼지고기를 덜 익혀 먹었을 때 감염될 수 있는 대표적 조충류는 무엇인가?',
+    ans:'유구조충 (갈고리촌충)', kws:['유구조충','갈고리촌충'],
+    choices:['유구조충 (갈고리촌충)','무구조충 (민촌충)','광절열두조충','간흡충'],
+    theory:'출처: 자가테스트 p.2 (27번) / 7장 p.11 (갈고리 22~33개)' },
+  { no:30, cat:'cat3', q:'간흡충과 폐흡충의 제1중간숙주와 인체 감염원이 되는 제2중간숙주를 각각 쓰시오.',
+    ans:'간흡충(쇠우렁이→담수어) / 폐흡충(다슬기→민물게·가재)', kws:['우렁이','다슬기','가재'],
+    choices:['간흡충(쇠우렁이→담수어) / 폐흡충(다슬기→민물게·가재)','간흡충(다슬기→민물게) / 폐흡충(쇠우렁이→담수어)','간흡충(물벼룩→연어) / 폐흡충(크릴새우→오징어)','둘 다 물벼룩을 제1중간숙주로 거친다'],
+    theory:'출처: 자가테스트 p.2 (30번) / 7장 p.14~15, 20' },
+  { no:32, cat:'cat3', q:'멧돼지나 돼지·곰 등 육식·잡식성 동물의 덜 익힌 고기를 먹을 때 감염될 수 있으며, 유충이 근육 섬유 속에 들어가 근육통·부종·발열 등을 일으키는 대표적인 선충류 기생충은 무엇인가?',
+    ans:'선모충', kws:['선모충'],
+    choices:['선모충','무구조충','유구조충','고래회충'],
+    theory:'출처: 자가테스트 p.2 (32번) / 7장 p.12' },
+  { no:35, cat:'cat3', q:'소고기를 날것이나 덜 익혀 먹을 때 감염될 수 있으며, 두절에 흡반만 있고 갈고리가 없어 소장에 기생하는 대표적인 조충류는 무엇인가?',
+    ans:'무구조충 (민촌충)', kws:['무구조충','민촌충'],
+    choices:['무구조충 (민촌충)','유구조충 (갈고리촌충)','선모충','광절열두조충'],
+    theory:'출처: 자가테스트 p.2 (35번) / 7장 p.10' },
+
+  // CAT 4 (36~43, 56~60)
+  { no:36, cat:'cat4', q:'식품의 제조·가공·보존 과정에서 맛·색·향·조직감 개선이나 보존성 향상을 위해 넣는 물질을 무엇이라 하는가?',
+    ans:'식품첨가물', kws:['식품첨가물'],
+    choices:['식품첨가물','방사선조사식품','유전자변형식품','선행요건프로그램'],
+    theory:'출처: 자가테스트 p.3 (36번) / 8장 p.2' },
+  { no:37, cat:'cat4', q:'사람이 평생 매일 먹어도 건강에 해로운 영향이 나타나지 않는다고 보는 체중 1kg당 하루 섭취량을 무엇이라 하는가?',
+    ans:'ADI (1일 섭취허용량)', kws:['adi','1일섭취허용량'],
+    choices:['ADI (1일 섭취허용량)','LD50 (반수치사량)','NOEL (최대무작용량)','CL (한계기준)'],
+    theory:'출처: 자가테스트 p.3 (37번) / 8장 p.9' },
+  { no:38, cat:'cat4', q:'급성독성시험에서 시험동물에 물질을 투여했을 때 전체 개체의 50%가 사망하는 양을 뜻하며, 급성 독성의 세기를 나타내는 대표 지표는 무엇인가?',
+    ans:'반수치사량 (LD50)', kws:['반수치사량','ld50','중위치사량'],
+    choices:['반수치사량 (LD50)','1일 섭취허용량 (ADI)','최대무작용량 (NOEL)','안전계수 (100)'],
+    theory:'출처: 자가테스트 p.3 (38번) / 8장 p.4 (수치가 낮을수록 독성 강함)' },
+  { no:39, cat:'cat4', q:'빵·양과자류에서 곰팡이 증식이나 점질물(로프) 현상을 억제하는 데 주로 쓰이는 유기산계 보존료는 무엇인가?',
+    ans:'프로피온산', kws:['프로피온산'],
+    choices:['프로피온산','안식향산','구연산','아질산나트륨'],
+    theory:'출처: 자가테스트 p.3 (39번) / 8장 p.16' },
+  { no:40, cat:'cat4', q:'기름이나 지방의 산패를 막는 항산화제 중 식물성 기름·곡류·견과류·과채류 등에 들어 있는 대표적 천연 항산화제는?',
+    ans:'토코페롤 (비타민 E)', kws:['토코페','비타민e'],
+    choices:['토코페롤 (비타민 E)','아스파탐','규소수지','사카린나트륨'],
+    theory:'출처: 자가테스트 p.3 (40번) / 8장 p.19 (오타 토코페널 주의)' },
+  { no:41, cat:'cat4', q:'식품첨가물을 장기간 반복 섭취할 때 나타나는 누적 독성과 발암성 등을 확인하며, 1일 섭취허용량(ADI)을 정하는 근거가 되는 대표적인 독성시험은 무엇인가?',
+    ans:'만성독성시험', kws:['만성독성'],
+    choices:['만성독성시험','급성독성시험','아급성독성시험','최기형성시험'],
+    theory:'출처: 자가테스트 p.3 (41번) / 8장 p.6' },
+  { no:42, cat:'cat4', q:'산성 조건에서 항균력을 나타내며 청량음료·과일음료·잼류 등에 보존료로 활용되는 대표적인 방향족 유기산계 보존료는 무엇인가?',
+    ans:'안식향산', kws:['안식향산'],
+    choices:['안식향산','프로피온산','토코페롤','구연산'],
+    theory:'출처: 자가테스트 p.3 (42번) / 8장 p.16' },
+  { no:43, cat:'cat4', q:'소스의 점도를 높이거나 드레싱에서 물과 기름이 분리되지 않게 돕는 첨가물 분류와, 햄·소시지의 선홍색 유지·보툴리눔균 억제에 쓰이는 발색제를 각각 쓰시오.',
+    ans:'증점제, 유화제 / 아질산나트륨', kws:['증점제','유화제','아질산나트륨'],
+    choices:['증점제, 유화제 / 아질산나트륨','보존료, 살균제 / 안식향산','감미료, 산미료 / 구연산','소포제, 피막제 / 규소수지'],
+    theory:'출처: 자가테스트 p.3 (43번) / 8장 p.28, 33' },
+  { no:56, cat:'cat4', q:'식용유지 가열이나 두부·장류·가공식품 제조 과정에서 생기는 거품을 억제하거나 없애기 위해 사용하는 식품첨가물은 무엇인가?',
+    ans:'소포제', kws:['소포제','규소수지'],
+    choices:['소포제 (규소수지)','피막제','유화제','이형제'],
+    theory:'출처: 자가테스트 p.4 (56번) / 8장 p.31' },
+  { no:57, cat:'cat4', q:'식품첨가물로 사용이 허용된 감미료 중 설탕보다 강한 단맛을 내거나 당류를 대체해 활용되는 대표적인 감미료 세 가지를 쓰시오.',
+    ans:'아스파탐, 수크랄로스, 사카린', kws:['아스파탐','수크랄로스','사카린'],
+    choices:['아스파탐, 수크랄로스, 사카린','프로피온산, 안식향산, 소르빈산','구연산, 사과산, 주석산','규소수지, 유동파라핀, 헥산'],
+    theory:'출처: 자가테스트 p.4 (57번) / 8장 p.23' },
+  { no:58, cat:'cat4', q:'식품첨가물의 품목별 성분 규격, 제조·사용기준 및 시험법 등을 정해 고시한 공식 기준서를 무엇이라 하는가?',
+    ans:'식품첨가물공전', kws:['식품첨가물공전'],
+    choices:['식품첨가물공전','식품위생법','HACCP 기준서','축산물위생관리법'],
+    theory:'출처: 자가테스트 p.4 (58번)' },
+  { no:59, cat:'cat4', q:'감귤류·레몬 등 과일에 풍부하며 식품에 상큼한 신맛(산미)을 부여하거나 조절·산화방지 보조 등에 널리 쓰이는 대표적인 유기산계 산미료는 무엇인가?',
+    ans:'구연산', kws:['구연산','시트르산'],
+    choices:['구연산 (시트르산)','안식향산','프로피온산','아질산나트륨'],
+    theory:'출처: 자가테스트 p.4 (59번) / 8장 p.22' },
+  { no:60, cat:'cat4', q:'당과류·과일·가공식품 등의 표면에 얇은 피막을 형성해 수분 증발이나 공기 접촉에 의한 산패·변질을 막고 윤기와 저장성을 높이기 위해 사용하는 첨가물은 무엇인가?',
+    ans:'피막제', kws:['피막제'],
+    choices:['피막제','소포제','이형제','추출제'],
+    theory:'출처: 자가테스트 p.4 (60번) / 8장 p.30' },
+
+  // CAT 5 (44~48)
+  { no:44, cat:'cat5', q:'감마선·전자선·X선 같은 방사선을 쬐어 살균·살충하거나 감자·양파 등의 발아를 억제하는 처리를 무엇이라 하는가?',
+    ans:'방사선조사', kws:['방사선조사','조사처리'],
+    choices:['방사선조사','저온살균','초고온멸균','동결건조'],
+    theory:'출처: 자가테스트 p.3 (44번) / 9장 p.2' },
+  { no:45, cat:'cat5', q:'유전공학 기술로 유용한 유전자를 도입·변형해 만든 농·축·수산물 및 식품을 무엇이라 하는가?',
+    ans:'유전자 변형 식품 (GMO)', kws:['유전자변형','gmo'],
+    choices:['유전자 변형 식품 (GMO)','방사선 조사 식품','건강기능식품','특수용도식품'],
+    theory:'출처: 자가테스트 p.3 (45번) / 9장 p.8' },
+  { no:46, cat:'cat5', q:'식품에 방사선을 쬐어 저장성을 높이고 품질을 유지하는 방사선 조사의 주된 목적 세 가지를 쓰시오.',
+    ans:'보존성 향상, 발아 억제, 병원균 사멸 (살균·살충)', kws:['발아','살균'],
+    choices:['보존성 향상, 발아 억제, 살균(살충)','착색, 발색, 감미 부여','점도 증가, 유화 안정, 거품 제거','영양 강화, 조미, 표백'],
+    theory:'출처: 자가테스트 p.3 (46번) / 9장 p.2~3' },
+  { no:47, cat:'cat5', q:'유전자변형농축수산물 또는 이를 원재료로 사용한 식품 중 표시 대상에 해당하는 경우, 비의도적 혼입치 기준과 표시 의무에 따라 유전자변형식품임을 나타내도록 정한 규정을 무엇이라 하는가?',
+    ans:'GMO 표시 기준', kws:['gmo표시','유전자변형식품'],
+    choices:['GMO 표시 기준 (유전자변형식품등의 표시기준)','Non-GMO 표시','HACCP 인증기준','식품첨가물공전'],
+    theory:'출처: 자가테스트 p.3 (47번) / 9장 p.11' },
+  { no:48, cat:'cat5', q:'비의도적 혼입치 기준과 입증 서류(구분유통증명서·정부증명서·시험검사성적서 등) 요건 등을 충족할 때 활용할 수 있는 표시 개념은 무엇인가?',
+    ans:'Non-GMO 표시', kws:['non-gmo','nongmo','비유전자변형'],
+    choices:['Non-GMO 표시 (비유전자 변형 표시)','GMO 표시제','방사선 조사 마크','유기가공식품 인증'],
+    theory:'출처: 자가테스트 p.3 (48번) / 9장 p.11, 14' },
+
+  // CAT 6 (49~55, 63~70)
+  { no:49, cat:'cat6', q:'전처리·조리·배식 등 구역이나 동선을 나누어 오염이 옮겨가는 것을 막는 원칙은 무엇인가?',
+    ans:'교차오염방지', kws:['교차오염'],
+    choices:['교차오염방지','선입선출','자연채광','모니터링'],
+    theory:'출처: 자가테스트 p.3 (49번) / 10장 p.10' },
+  { no:50, cat:'cat6', q:'주방 바닥·벽·천장은 물기와 세척에 견디고 곰팡이가 잘 생기지 않는 어떤 재질을 써야 하는가?',
+    ans:'내수성 또는 불침투성 재질', kws:['내수성','불침투성'],
+    choices:['내수성 또는 불침투성 재질','다공성 목재','일반 석고보드','흡수성 직물'],
+    theory:'출처: 자가테스트 p.3 (50번) / 11장 p.3' },
+  { no:51, cat:'cat6', q:'주방이나 작업면에서 식재료를 다루고 위생 상태를 확인하기 위해 확보해야 하는 조명 밝기 기준은 최소 몇 룩스 이상인가?',
+    ans:'200Lux 이상', kws:['200'],
+    choices:['200Lux 이상 (교수님 정답)','50Lux 이상','100Lux 이상','1,000Lux 이상'],
+    theory:'출처: 자가테스트 p.3 (51번)\n• 주의! 학생 답 220Lux가 아니라 교수님 정답 [200Lux 이상]으로 암기하세요.' },
+  { no:52, cat:'cat6', q:'냉장·냉동설비의 내부 온도를 정확하게 확인하기 위해 온도계는 주로 어느 위치에 설치하는가?',
+    ans:'온도확인이 눈높이에서 쉬운 곳 / 외부에서 온도확인이 쉬운 곳', kws:['눈높이','외부'],
+    choices:['온도확인이 눈높이에서 쉬운 곳 (외부 확인 용이)','냉기 토출구 바로 앞쪽','바닥 구석 안쪽','증발기 코일 뒤쪽'],
+    theory:'출처: 자가테스트 p.4 (52번)\n• 주의! 교수님 정답: 온도확인이 눈높이에서 쉬운 곳 / 외부에서 온도확인이 쉬운 곳' },
+  { no:53, cat:'cat6', q:'조리장 내 환기 및 악취·유증기 배출을 위해 갖추어야 하는 설비는 무엇인가?',
+    ans:'환기시설 (후드나 배기장치)', kws:['환기','후드','배기'],
+    choices:['환기시설 (후드나 배기장치)','에어커튼','방충망','트랩 및 배수로'],
+    theory:'출처: 자가테스트 p.4 (53번) / 11장 p.6' },
+  { no:54, cat:'cat6', q:'해충과 이물질의 출입을 막기 위해 창문·환기구 등에 설치하는 방충망의 규격 기준(1인치당 망 눈 수)은 무엇인가?',
+    ans:'30mesh', kws:['30'],
+    choices:['30mesh','10mesh','5mesh','100mesh'],
+    theory:'출처: 자가테스트 p.4 (54번) / 11장 p.7' },
+  { no:55, cat:'cat6', q:'작업장의 자연 채광을 확보하기 위해 설치하는 창의 면적 기준은 일반적으로 작업장 바닥면적의 얼마 비율로 보는가?',
+    ans:'20~30%', kws:['20'],
+    choices:['20~30%','5~10%','50~60%','70~80%'],
+    theory:'출처: 자가테스트 p.4 (55번) / 11장 p.6' },
+  { no:63, cat:'cat6', q:'HACCP 계획을 현장에 적용하기 전, 공정 흐름도가 실제 작업 공정과 일치하는지 현장에서 확인하는 절차를 무엇이라 하는가?',
+    ans:'공정흐름도 현장확인 (현장검증)', kws:['현장확인','현장검증'],
+    choices:['공정흐름도 현장확인 (현장검증)','제품설명서 작성','한계기준 설정','개선조치'],
+    theory:'출처: 자가테스트 p.4 (63번) / 10장 p.6, 8' },
+  { no:64, cat:'cat6', q:'원재료 입고부터 제조·가공·조리·유통 전 과정에서 발생할 수 있는 위해요소를 과학적으로 분석하고, 핵심 공정을 집중 관리하는 위생관리 체계는 무엇인가?',
+    ans:'HACCP (식품안전관리인증기준 / 위해요소중점관리기준)', kws:['haccp','식품안전관리인증기준','위해요소중점관리기준'],
+    choices:['HACCP (식품안전관리인증기준)','GMP','SSOP','ISO 9001'],
+    theory:'출처: 자가테스트 p.4 (64번) / 10장 p.3' },
+  { no:65, cat:'cat6', q:'HACCP에서 관리하는 위해요소 중 세균·바이러스·기생충 등 병원성 미생물과 독소가 속하는 위해요소 분류는 무엇인가?',
+    ans:'생물학적 위해요소', kws:['생물학적'],
+    choices:['생물학적 위해요소 (B)','화학적 위해요소 (C)','물리적 위해요소 (P)','환경적 위해요소 (E)'],
+    theory:'출처: 자가테스트 p.4 (65번) / 10장 p.12' },
+  { no:66, cat:'cat6', q:'공정 중 위해요소를 예방·제거하거나 안전한 수준까지 감소시킬 수 있는 핵심 단계나 공정을 뜻하는 용어는 무엇인가?',
+    ans:'중요관리점 (CCP)', kws:['중요관리점','ccp'],
+    choices:['중요관리점 (CCP)','한계기준 (CL)','모니터링','검증'],
+    theory:'출처: 자가테스트 p.4 (66번) / 10장 p.3, 14' },
+  { no:67, cat:'cat6', q:'중요관리점(CCP)에서 위해요소가 관리되고 있음을 보장하기 위해 설정하는 최대치 또는 최소치의 정량적 기준을 무엇이라 하는가?',
+    ans:'한계 기준 (CL)', kws:['한계기준','cl'],
+    choices:['한계 기준 (CL)','중요관리점 (CCP)','위해요소분석 (HA)','개선조치'],
+    theory:'출처: 자가테스트 p.4 (67번) / 10장 p.14' },
+  { no:68, cat:'cat6', q:'한계기준(CL)이 준수되고 있는지 주기적 또는 지속적으로 관찰·측정하여 현장 관리 상태를 확인하는 절차를 무엇이라 하는가?',
+    ans:'모니터링', kws:['모니터링'],
+    choices:['모니터링','검증','개선조치','문서화'],
+    theory:'출처: 자가테스트 p.4 (68번) / 10장 p.15~18' },
+  { no:69, cat:'cat6', q:'모니터링 결과 한계기준(CL)을 벗어났을 때 이탈 원인을 규명하고 부적합 제품을 처리하며 공정을 정상화하기 위해 취하는 조치는 무엇인가?',
+    ans:'개선조치', kws:['개선조치'],
+    choices:['개선조치','모니터링','검증','위해요소분석'],
+    theory:'출처: 자가테스트 p.4 (69번) / 10장 p.19~20' },
+  { no:70, cat:'cat6', q:'HACCP 계획과 실제 현장 운영이 설정된 기준대로 효과적으로 작동하고 있는지 정기적으로 평가·확인하는 절차를 무엇이라 하는가?',
+    ans:'검증', kws:['검증'],
+    choices:['검증','모니터링','개선조치','공정흐름도 작성'],
+    theory:'출처: 자가테스트 p.5 (70번) / 10장 p.21' }
+];
+
+// ===================== 4. STATE =====================
+const STORE_KEY = 'food_hygiene_mock_final_v1';
+let state = { xp: 0, wrongNos: [], memos: {} };
+try {
+  const s = JSON.parse(localStorage.getItem(STORE_KEY));
+  if (s) state = { ...state, ...s };
+} catch(e){}
+function save() {
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  document.getElementById('ui-lv').textContent = Math.floor(state.xp / 100) + 1;
+  document.getElementById('ui-xp').textContent = state.xp;
+  document.getElementById('ui-wrong').textContent = state.wrongNos.length;
+}
+save();
+
+let currentTab = 'home';
+let mockCfg = { cats: CATS.map(c => c.id), mcCount: 15, shortCount: 15, essayCount: 2 };
+let activeExam = null; // { questions: [], userAnswers: {}, graded: false, scoreText: '' }
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function norm(s) { return (s || '').toLowerCase().replace(/[\s\(\)\[\]\-\.,·\/·]/g, ''); }
+
+function switchTab(t) {
+  currentTab = t;
+  activeExam = null;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  render();
+  window.scrollTo(0, 0);
+}
+
+// ===================== 5. BUILD EXAMS =====================
+function startMockExam(catOnly = null) {
+  const pool = catOnly ? RAW_70.filter(q => q.cat === catOnly) : RAW_70.filter(q => mockCfg.cats.includes(q.cat));
+  if (!pool.length) { alert('최소 1개 이상의 카테고리를 선택해주세요.'); return; }
+
+  const shuffledPool = shuffle(pool);
+  const mcItems = shuffledPool.slice(0, catOnly ? pool.length : Math.min(mockCfg.mcCount, shuffledPool.length)).map(item => ({
+    uid: `mc_${item.no}`,
+    no: item.no,
+    cat: item.cat,
+    kind: 'mc',
+    q: item.q,
+    choices: shuffle(item.choices.map((txt, idx) => ({ txt, isCorrect: idx === 0 }))),
+    correctAns: item.ans,
+    theory: item.theory
+  }));
+
+  const shortItems = (catOnly ? shuffle(pool) : shuffle(pool.slice(mcItems.length).concat(shuffledPool)))
+    .slice(0, catOnly ? pool.length : Math.min(mockCfg.shortCount, pool.length))
+    .map(item => ({
+      uid: `sh_${item.no}`,
+      no: item.no,
+      cat: item.cat,
+      kind: 'short',
+      q: item.q,
+      correctAns: item.ans,
+      kws: item.kws,
+      kws2: item.kws2,
+      theory: item.theory
+    }));
+
+  const essayPool = catOnly ? ESSAYS.filter(e => e.cat === catOnly) : shuffle(ESSAYS).slice(0, mockCfg.essayCount);
+  const essayItems = essayPool.map(e => ({
+    uid: e.id,
+    no: e.id.toUpperCase(),
+    cat: e.cat,
+    kind: 'essay',
+    q: e.title,
+    rubric: e.rubric,
+    model: e.model,
+    theory: e.theory
+  }));
+
+  activeExam = {
+    title: catOnly ? `${CATS.find(c=>c.id===catOnly).name} 모의고사` : `실전 모의고사 (4지선다 ${mcItems.length} + 단답형 ${shortItems.length} + 서술형 ${essayItems.length})`,
+    questions: [...mcItems, ...shortItems, ...essayItems],
+    userAnswers: {},
+    graded: false
+  };
+  currentTab = 'exam_run';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function startEssayOnly() {
+  activeExam = {
+    title: '서술형 3대 핵심 집중 연습 (교수님 예고 3문제)',
+    questions: ESSAYS.map(e => ({
+      uid: e.id, no: e.id.toUpperCase(), cat: e.cat, kind: 'essay',
+      q: e.title, rubric: e.rubric, model: e.model, theory: e.theory
+    })),
+    userAnswers: {},
+    graded: false
+  };
+  currentTab = 'exam_run';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function gradeExam() {
+  const ex = activeExam;
+  ex.graded = true;
+  let mcTotal = 0, mcOk = 0, shTotal = 0, shOk = 0, esTotal = 0, esPass = 0;
+
+  ex.questions.forEach(q => {
+    const val = ex.userAnswers[q.uid];
+    if (q.kind === 'mc') {
+      mcTotal++;
+      const ok = val !== undefined && q.choices[val] && q.choices[val].isCorrect;
+      q._ok = ok;
+      if (ok) { mcOk++; state.xp += 5; }
+      else if (!state.wrongNos.includes(q.no)) state.wrongNos.push(q.no);
+    } else if (q.kind === 'short') {
+      shTotal++;
+      const u = norm(val || '');
+      let ok = false;
+      if (u) {
+        if (q.kws2) ok = q.kws2.filter(k => u.includes(norm(k))).length >= 2;
+        else ok = q.kws.every(k => u.includes(norm(k)));
+      }
+      q._ok = ok;
+      if (ok) { shOk++; state.xp += 10; }
+      else if (!state.wrongNos.includes(q.no)) state.wrongNos.push(q.no);
+    } else if (q.kind === 'essay') {
+      esTotal++;
+      const u = norm(val || '');
+      const matched = [];
+      const missed = [];
+      q.rubric.forEach(r => {
+        const toks = r.split(/[:,\(\)\s\/·]+/).filter(t => t.length >= 2 && !['준비1','준비2','준비3','준비4','준비5','원칙1','원칙2','원칙3','원칙4','원칙5','원칙6','원칙7'].includes(t));
+        const hit = toks.filter(tk => u.includes(norm(tk))).length;
+        if (hit >= Math.max(1, Math.ceil(toks.length * 0.4))) matched.push(r);
+        else missed.push(r);
+      });
+      const ok = matched.length >= Math.ceil(q.rubric.length * 0.6);
+      q._ok = ok;
+      q._matched = matched;
+      q._missed = missed;
+      if (ok) { esPass++; state.xp += 25; }
+    }
+  });
+  save();
+  ex.summary = `4지선다: ${mcOk}/${mcTotal} · 단답형: ${shOk}/${shTotal} · 서술형(핵심 통과): ${esPass}/${esTotal}`;
+  render();
+  window.scrollTo(0, 0);
+}
+
+// ===================== 6. RENDER =====================
+function render() {
+  const app = document.getElementById('app');
+
+  if (currentTab === 'home') {
+    app.innerHTML = `
+      <div class="hero-banner">
+        <div>
+          <h1>🎯 식품위생학 기말고사 100점 대비 올인원</h1>
+          <p>자가테스트 1~70번 <strong>전 문항 빠짐없이</strong> 4지선다·단답형으로 수록했고, <strong>서술형 3대 핵심(HACCP 12절차 7원칙 · 경구감염병 vs 식중독 · GMO 목적) 중 2문제 랜덤 출제</strong> 실전 모의고사를 지원합니다. 모든 문제에서 <strong>관련 이론을 열고 닫을 수 있습니다.</strong></p>
+        </div>
+        <button class="btn btn-purple" onclick="switchTab('mock')">🚀 바로 모의고사 설정하기</button>
+      </div>
+      <div class="grid-2">
+        ${CATS.map(c => `
+          <div class="card">
+            <div>
+              <span class="badge badge-blue">${c.range}</span>
+              <div class="card-title">${c.name}</div>
+              <div class="card-desc">${c.desc}</div>
+            </div>
+            <button class="btn btn-green" onclick="startMockExam('${c.id}')">이 카테고리 집중 모의고사 (4지+단답${c.id==='cat1'||c.id==='cat5'||c.id==='cat6'?'+서술':''})</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  if (currentTab === 'mock') {
+    app.innerHTML = `
+      <div class="config-panel">
+        <h2 style="font-size:1.25rem; font-weight:900; margin-bottom:16px;">📝 실전 모의고사 구성 설정</h2>
+        <div class="config-row">
+          <span class="config-label">1. 출제 카테고리 선택 (복수 선택 가능)</span>
+          <div class="chip-group">
+            ${CATS.map(c => `
+              <button class="chip ${mockCfg.cats.includes(c.id)?'active':''}" onclick="toggleMockCat('${c.id}')">${c.name}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="config-row">
+          <span class="config-label">2. 4지선다 문항 수</span>
+          <div class="chip-group">
+            ${[10, 15, 20, 30, 70].map(n => `<button class="chip ${mockCfg.mcCount===n?'active':''}" onclick="mockCfg.mcCount=${n};render();">${n}문항</button>`).join('')}
+          </div>
+        </div>
+        <div class="config-row">
+          <span class="config-label">3. 단답형 문항 수</span>
+          <div class="chip-group">
+            ${[10, 15, 20, 30, 70].map(n => `<button class="chip ${mockCfg.shortCount===n?'active':''}" onclick="mockCfg.shortCount=${n};render();">${n}문항</button>`).join('')}
+          </div>
+        </div>
+        <div class="config-row">
+          <span class="config-label">4. 서술형 문항 수 (예고된 3개 주제 중 랜덤 출제)</span>
+          <div class="chip-group">
+            <button class="chip ${mockCfg.essayCount===2?'active':''}" onclick="mockCfg.essayCount=2;render();">2문항 (실전 동일 ⭐)</button>
+            <button class="chip ${mockCfg.essayCount===3?'active':''}" onclick="mockCfg.essayCount=3;render();">3문항 (전체 연습)</button>
+          </div>
+        </div>
+        <button class="btn btn-purple" style="width:100%; padding:14px; font-size:1rem;" onclick="startMockExam(null)">🚀 실전 모의고사 시험지 생성 & 시작</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (currentTab === 'essay') {
+    startEssayOnly();
+    return;
+  }
+
+  if (currentTab === 'exam_run' && activeExam) {
+    const ex = activeExam;
+    let html = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <h2 style="font-size:1.2rem; font-weight:900;">${ex.title}</h2>
+        <button class="btn btn-sec" onclick="switchTab('home')">← 홈으로</button>
+      </div>
+    `;
+    if (ex.graded) {
+      html += `
+        <div class="result-banner">
+          <div style="font-weight:800; color:var(--muted);">채점 완료 리포트</div>
+          <div class="result-score">${ex.summary}</div>
+          <button class="btn btn-blue" onclick="switchTab('mock')">🔄 새 모의고사 다시 풀기</button>
+        </div>
+      `;
+    }
+
+    ex.questions.forEach((q, idx) => {
+      const kLabel = q.kind === 'mc' ? '4지선다' : q.kind === 'short' ? '단답형' : '서술형 (3대 핵심)';
+      const kBadge = q.kind === 'mc' ? 'badge-blue' : q.kind === 'short' ? 'badge-green' : 'badge-purple';
+      const cardCls = ex.graded ? (q._ok ? 'q-card correct-card' : 'q-card wrong-card') : 'q-card';
+      const memoText = state.memos[q.uid] || '';
+
+      let inputHtml = '';
+      if (q.kind === 'mc') {
+        inputHtml = `<div class="choices">` + q.choices.map((ch, ci) => {
+          let cls = 'choice-btn';
+          if (ex.graded) {
+            if (ch.isCorrect) cls += ' right';
+            else if (ex.userAnswers[q.uid] === ci) cls += ' wrong';
+          } else if (ex.userAnswers[q.uid] === ci) cls += ' selected';
+          return `<button class="${cls}" ${ex.graded?'disabled':''} onclick="selectMC('${q.uid}', ${ci})">${ci+1}. ${ch.txt}</button>`;
+        }).join('') + `</div>`;
+      } else if (q.kind === 'short') {
+        const val = (ex.userAnswers[q.uid] || '').replace(/"/g, '&quot;');
+        inputHtml = `<input type="text" class="inp-text" placeholder="정답을 입력하세요..." value="${val}" ${ex.graded?'disabled':''} oninput="activeExam.userAnswers['${q.uid}']=this.value">`;
+      } else if (q.kind === 'essay') {
+        const val = ex.userAnswers[q.uid] || '';
+        inputHtml = `<textarea class="inp-area" placeholder="핵심 내용을 순서와 키워드에 맞춰 서술하세요..." ${ex.graded?'disabled':''} oninput="activeExam.userAnswers['${q.uid}']=this.value">${val}</textarea>`;
+      }
+
+      let fbHtml = '';
+      if (ex.graded) {
+        if (q.kind === 'essay') {
+          fbHtml = `
+            <div class="feedback-box show ${q._ok?'fb-ok':'fb-no'}">
+              <strong>${q._ok?'✅ 핵심 기준 통과!':'⚠️ 보완 필요'}</strong><br>
+              <strong>• 맞은 핵심:</strong> ${q._matched.length ? q._matched.join(' / ') : '없음'}<br>
+              <strong>• 빠진 핵심:</strong> ${q._missed.length ? q._missed.join(' / ') : '모두 포함함!'}<br>
+              <div style="margin-top:8px; padding-top:8px; border-top:1px solid rgba(0,0,0,0.1); white-space:pre-line;"><strong>📘 모범답안:</strong>\n${q.model}</div>
+            </div>
+          `;
+        } else {
+          fbHtml = `
+            <div class="feedback-box show ${q._ok?'fb-ok':'fb-no'}">
+              <strong>${q._ok?'✅ 정답입니다!':'❌ 오답입니다.'}</strong> 정답: <strong>${q.correctAns}</strong>
+            </div>
+          `;
+        }
+      }
+
+      html += `
+        <div class="${cardCls}">
+          <div class="q-top">
+            <div>
+              <span class="badge ${kBadge}">${idx+1}번 · ${kLabel}</span>
+              <span class="badge badge-amber">원문 ${q.no}</span>
+            </div>
+          </div>
+          <div class="q-title">${q.q}</div>
+          ${inputHtml}
+          ${fbHtml}
+          <div class="accordion-row">
+            <button class="acc-btn theory-btn" onclick="document.getElementById('th-${q.uid}').classList.toggle('open')">📖 해당 이론 열기/닫기</button>
+            <button class="acc-btn" onclick="document.getElementById('mm-${q.uid}').classList.toggle('open')">📝 학습 메모 열기/닫기 ${memoText.trim()?'(작성됨)':''}</button>
+          </div>
+          <div class="acc-drawer theory-drawer" id="th-${q.uid}" style="white-space:pre-line;"><strong>💡 핵심 이론 정리</strong>\n${q.theory}</div>
+          <div class="acc-drawer memo-drawer" id="mm-${q.uid}">
+            <textarea class="memo-ta" placeholder="나만의 암기 팁을 적으세요 (자동 저장)" oninput="saveMemo('${q.uid}', this.value)">${memoText}</textarea>
+          </div>
+        </div>
+      `;
+    });
+
+    if (!ex.graded) {
+      html += `<button class="btn btn-green" style="width:100%; padding:16px; font-size:1.05rem;" onclick="gradeExam()">✅ 시험지 제출 및 채점하기</button>`;
+    }
+    app.innerHTML = html;
+    return;
+  }
+
+  if (currentTab === 'wrong') {
+    const wrongs = RAW_70.filter(q => state.wrongNos.includes(q.no));
+    if (!wrongs.length) {
+      app.innerHTML = `<div class="card" style="text-align:center; padding:40px;"><h3>🎉 오답노트가 깨끗합니다!</h3><p style="color:var(--muted); margin-top:6px;">모의고사에서 틀린 문제가 생기면 자동으로 모입니다.</p></div>`;
+      return;
+    }
+    app.innerHTML = `<h2 style="font-size:1.2rem; font-weight:900; margin-bottom:14px;">📕 오답노트 (${wrongs.length}문항)</h2>` +
+      wrongs.map(q => `
+        <div class="q-card">
+          <div class="q-top"><span class="badge badge-amber">자가테스트 ${q.no}번</span><button class="acc-btn" onclick="removeWrong(${q.no})">✓ 복습완료(삭제)</button></div>
+          <div class="q-title">${q.q}</div>
+          <div style="color:var(--green-dark); font-weight:900; margin-bottom:6px;">정답: ${q.ans}</div>
+          <div style="font-size:0.88rem; color:var(--muted); white-space:pre-line;">${q.theory}</div>
+        </div>
+      `).join('');
+    return;
+  }
+
+  if (currentTab === 'all') {
+    app.innerHTML = `
+      <h2 style="font-size:1.2rem; font-weight:900; margin-bottom:14px;">📖 서술형 3대 핵심 + 자가테스트 1~70번 전체 목록</h2>
+      ${ESSAYS.map(e => `
+        <div class="q-card" style="border-color:var(--purple);">
+          <span class="badge badge-purple">서술형 ${e.id.toUpperCase()}</span>
+          <div class="q-title">${e.title}</div>
+          <div style="white-space:pre-line; font-size:0.9rem; background:#f8fafc; padding:12px; border-radius:10px;">${e.model}</div>
+        </div>
+      `).join('')}
+      ${RAW_70.map(q => `
+        <div class="q-card">
+          <span class="badge badge-amber">자가테스트 ${q.no}번</span>
+          <div class="q-title">${q.no}. ${q.q}</div>
+          <div style="color:var(--green-dark); font-weight:900; margin-bottom:6px;">정답: ${q.ans}</div>
+          <button class="acc-btn theory-btn" onclick="document.getElementById('ath-${q.no}').classList.toggle('open')">📖 해당 이론 열기/닫기</button>
+          <div class="acc-drawer theory-drawer" id="ath-${q.no}" style="white-space:pre-line;">${q.theory}</div>
+        </div>
+      `).join('')}
+    `;
+  }
+}
+
+function toggleMockCat(id) {
+  if (mockCfg.cats.includes(id)) mockCfg.cats = mockCfg.cats.filter(x => x !== id);
+  else mockCfg.cats.push(id);
+  render();
+}
+function selectMC(uid, ci) {
+  activeExam.userAnswers[uid] = ci;
+  render();
+}
+function saveMemo(uid, val) {
+  state.memos[uid] = val;
+  save();
+}
+function removeWrong(no) {
+  state.wrongNos = state.wrongNos.filter(x => x !== no);
+  save();
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
